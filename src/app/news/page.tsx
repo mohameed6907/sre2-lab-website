@@ -35,6 +35,10 @@ export const metadata: Metadata = {
 
 // Map each news article to an optional verified external source link
 const externalLinksMap: Record<string, { url: string; label: string }> = {
+  "korea-turkiye-research-hydrogen-sensing": {
+    url: "https://www.sbtu.edu.tr",
+    label: "SBTÜ & JNU Research Alliances"
+  },
   "korean-media-cej-mxene-energy": {
     url: "https://www.enewstoday.co.kr/news/articleView.html?idxno=2191086",
     label: "E-News Today Press Article"
