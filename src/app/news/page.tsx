@@ -6,14 +6,14 @@ import { newsData } from "@/lib/info_helper.server";
 export const metadata: Metadata = {
   title: "News & Announcements",
   description:
-    "Official news, international bilateral academic delegations, research milestones, and media announcements from the Sustainability & Renewable Energy Research Laboratory (SRE² Lab) at SBTÜ.",
+    "Official news, landmark research grants, international bilateral academic delegations, research milestones, and media announcements from the Sustainability & Renewable Energy Research Laboratory (SRE² Lab) at SBTÜ.",
   alternates: {
     canonical: "https://sre2lab.org.tr/news",
   },
   openGraph: {
     title: "News & Announcements | SRE² Lab",
     description:
-      "Official news, academic delegations, institutional milestones, and media announcements from SRE² Lab at SBTÜ.",
+      "Official news, landmark research grants, academic delegations, institutional milestones, and media announcements from SRE² Lab at SBTÜ.",
     url: "https://sre2lab.org.tr/news",
     images: [
       {
@@ -28,13 +28,19 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "News & Announcements | SRE² Lab",
     description:
-      "Official news, academic delegations, institutional milestones, and media announcements from SRE² Lab at SBTÜ.",
+      "Official news, landmark research grants, academic delegations, institutional milestones, and media announcements from SRE² Lab at SBTÜ.",
     images: ["https://sre2lab.org.tr/Logo/SRE2_LAB_Logo_Primary.png"],
   },
 };
 
+const FEATURED_MILESTONE_SLUG = "tubitak-nrf-2523-tribotronic-memory-award";
+
 // Map each news article to an optional verified external source link
 const externalLinksMap: Record<string, { url: string; label: string }> = {
+  "tubitak-nrf-2523-tribotronic-memory-award": {
+    url: "https://www.linkedin.com/posts/sbt%C3%BCn%C3%BCn-t%C3%BCrkiye-g%C3%BCney-kore-ortak-ara%C5%9Ft%C4%B1rma-share-7541825891874549760-uvov",
+    label: "Official SBTÜ LinkedIn Post"
+  },
   "korea-turkiye-research-hydrogen-sensing": {
     url: "https://www.sbtu.edu.tr",
     label: "SBTÜ & JNU Research Alliances"
@@ -78,6 +84,12 @@ export default function News() {
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
   );
 
+  const featuredPost =
+    sortedNews.find((post) => post.slug === FEATURED_MILESTONE_SLUG) ?? null;
+  const regularNews = featuredPost
+    ? sortedNews.filter((post) => post.slug !== featuredPost.slug)
+    : sortedNews;
+
   return (
     <>
       {/* ── Page Header ─────────────────────────────────────── */}
@@ -99,10 +111,133 @@ export default function News() {
             News &amp; <span className="text-[#00549d]">Announcements</span>
           </h1>
           <p className="mt-4 max-w-2xl text-sm md:text-base text-slate-600 font-body leading-relaxed">
-            Latest events, bilateral academic delegations, scientific milestones, and institutional press coverage from the Sustainability &amp; Renewable Energy Research Laboratory (SRE² Lab) at SBTÜ.
+            Landmark research grants, bilateral academic delegations, scientific milestones, and institutional press coverage from the Sustainability &amp; Renewable Energy Research Laboratory (SRE² Lab) at SBTÜ.
           </p>
         </div>
       </section>
+
+      {/* ── Featured Flagship Milestone Banner ──────────────── */}
+      {featuredPost && (() => {
+        const ext = externalLinksMap[featuredPost.slug];
+        const formattedDate = new Date(featuredPost.date).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+
+        return (
+          <section className="py-12 sm:py-16 bg-white border-b border-slate-200">
+            <div className="container-custom max-w-5xl">
+              <div className="flex items-center gap-3 mb-5">
+                <span className="inline-block w-2 h-2 rounded-full bg-[#00549d]" />
+                <p className="font-heading text-[11px] font-bold uppercase tracking-[0.28em] text-[#00549d]">
+                  Top Story &middot; Flagship Milestone
+                </p>
+              </div>
+
+              <article className="rounded-xl overflow-hidden bg-gradient-to-br from-[#051c33] via-[#072644] to-[#0a3a66] border border-[#0284c7]/40 shadow-2xl shadow-slate-900/15 grid grid-cols-1 lg:grid-cols-12">
+                {featuredPost.img_file_name && (
+                  <div className="lg:col-span-5 bg-[#051c33] flex items-center justify-center p-4 sm:p-6 lg:border-r lg:border-white/10">
+                    <Link
+                      href={`/news/${featuredPost.slug}`}
+                      className="block w-full max-w-[340px] lg:max-w-none overflow-hidden rounded-sm shadow-xl shadow-black/40 border border-sky-400/20"
+                    >
+                      <Image
+                        src={`/news/img/${featuredPost.img_file_name}`}
+                        alt={featuredPost.title}
+                        width={800}
+                        height={1001}
+                        priority
+                        className="w-full h-auto block transition-transform duration-500 hover:scale-[1.02]"
+                        sizes="(max-width: 1024px) 90vw, 380px"
+                      />
+                    </Link>
+                  </div>
+                )}
+
+                <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-3 mb-4">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-heading font-bold uppercase tracking-[0.18em] bg-sky-400/15 text-sky-200 border border-sky-300/40">
+                        <span className="w-1.5 h-1.5 rounded-full bg-sky-300" />
+                        {featuredPost.category}
+                      </span>
+                      <time
+                        dateTime={featuredPost.date}
+                        className="text-xs font-mono text-slate-300 font-medium"
+                      >
+                        {formattedDate}
+                      </time>
+                    </div>
+
+                    <h2 className="font-heading font-extrabold text-xl sm:text-2xl md:text-3xl text-white leading-tight tracking-tight mb-4">
+                      <Link
+                        href={`/news/${featuredPost.slug}`}
+                        className="hover:text-sky-200 transition-colors"
+                      >
+                        {featuredPost.title}
+                      </Link>
+                    </h2>
+
+                    <p className="text-xs sm:text-sm md:text-base text-slate-200/90 font-body leading-relaxed mb-6">
+                      {featuredPost.excerpt}
+                    </p>
+
+                    <div className="grid grid-cols-3 gap-3 sm:gap-4 py-4 border-y border-white/15">
+                      <div>
+                        <p className="font-heading font-extrabold text-lg sm:text-2xl text-white leading-none">
+                          1 of 7
+                        </p>
+                        <p className="font-heading text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sky-200/90 mt-1.5">
+                          Funded Projects
+                        </p>
+                      </div>
+                      <div>
+                        <p className="font-heading font-extrabold text-lg sm:text-2xl text-white leading-none">
+                          2523
+                        </p>
+                        <p className="font-heading text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sky-200/90 mt-1.5">
+                          TÜBİTAK–NRF Call
+                        </p>
+                      </div>
+                      <div>
+                        <p className="font-heading font-extrabold text-lg sm:text-2xl text-white leading-none">
+                          TR &times; KR
+                        </p>
+                        <p className="font-heading text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sky-200/90 mt-1.5">
+                          SBTÜ &middot; SUNUM &middot; JNU
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <Link
+                      href={`/news/${featuredPost.slug}`}
+                      className="inline-flex items-center gap-2 bg-white text-[#072644] hover:bg-sky-100 px-5 py-2.5 rounded-sm font-heading font-bold uppercase tracking-wider text-xs transition-colors shadow-sm"
+                    >
+                      <span>Read Full Announcement</span>
+                      <span>&rarr;</span>
+                    </Link>
+
+                    {ext && (
+                      <a
+                        href={ext.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 border border-white/30 hover:border-sky-300 text-white/95 hover:text-sky-200 px-4 py-2.5 rounded-sm font-heading font-semibold uppercase tracking-wider text-xs transition-colors"
+                      >
+                        <span>{ext.label}</span>
+                        <span>&nearr;</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* ── Main News Stream (Clean Vertical List) ───────────── */}
       <section id="press" className="py-14 sm:py-20 bg-slate-50/60 scroll-mt-20">
@@ -117,7 +252,7 @@ export default function News() {
           </div>
 
           <div className="space-y-6 sm:space-y-8">
-            {sortedNews.map((post) => {
+            {regularNews.map((post) => {
               const ext = externalLinksMap[post.slug];
               const formattedDate = new Date(post.date).toLocaleDateString("en-US", {
                 year: "numeric",
