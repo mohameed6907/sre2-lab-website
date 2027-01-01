@@ -34,7 +34,11 @@ export const metadata: Metadata = {
   },
 };
 
+const FEATURED_HONOUR_SLUG = "duet-distinguished-alumni-academician-excellence-award";
 const FEATURED_MILESTONE_SLUG = "tubitak-nrf-2523-tribotronic-memory-award";
+
+const DUET_LINKEDIN_POST_URL =
+  "https://www.linkedin.com/posts/dr-qazi-muhammad-saqib-ph-d-b7202411b_honoured-to-receive-the-distinguished-alumni-activity-7544287220573212672-rVkz";
 const SBTU_LINKEDIN_POST_URL =
   "https://www.linkedin.com/posts/sbt%C3%BCn%C3%BCn-t%C3%BCrkiye-g%C3%BCney-kore-ortak-ara%C5%9Ft%C4%B1rma-share-7541825891874549760-uvov";
 
@@ -109,11 +113,15 @@ export default function Home() {
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 
+  const featuredHonour =
+    sortedNews.find((post) => post.slug === FEATURED_HONOUR_SLUG) ?? null;
   const featuredMilestone =
     sortedNews.find((post) => post.slug === FEATURED_MILESTONE_SLUG) ?? null;
-  const recentNews = featuredMilestone
-    ? sortedNews.filter((post) => post.slug !== featuredMilestone.slug).slice(0, 3)
-    : sortedNews.slice(0, 3);
+
+  const excludedSlugs = new Set([FEATURED_HONOUR_SLUG, FEATURED_MILESTONE_SLUG]);
+  const recentNews = sortedNews
+    .filter((post) => !excludedSlugs.has(post.slug))
+    .slice(0, 3);
 
   return (
     <>
@@ -137,24 +145,46 @@ export default function Home() {
         <div className="container-custom relative z-10 w-full py-8">
           {/* Luminous Frosted Glass Card: Elegant, Ordered & 100% Legible */}
           <div className="max-w-2xl bg-white/95 backdrop-blur-xl border border-white/90 p-5 sm:p-10 md:p-12 rounded-sm shadow-2xl shadow-slate-900/10">
-            {/* Prestigious Flagship Milestone Notice Pill */}
-            {featuredMilestone && (
-              <Link
-                href={`/news/${featuredMilestone.slug}`}
-                className="group inline-flex flex-wrap items-center gap-2 mb-5 px-3 py-1.5 rounded-sm bg-[#072644] hover:bg-[#0a3a66] text-white transition-all shadow-sm border border-sky-400/30"
-              >
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" />
-                <span className="font-heading text-[10px] font-bold uppercase tracking-[0.18em] text-sky-300">
-                  Landmark Milestone
-                </span>
-                <span className="hidden sm:inline text-white/30">|</span>
-                <span className="font-heading text-[11px] font-semibold text-white/95">
-                  2026 TÜBİTAK–NRF 2523 Awardee &middot; 1 of 7 Selected
-                </span>
-                <span className="text-sky-300 text-xs transition-transform duration-300 group-hover:translate-x-0.5">
-                  &rarr;
-                </span>
-              </Link>
+            {/* Prestigious Recent Honours & Milestones Ribbons */}
+            {(featuredHonour || featuredMilestone) && (
+              <div className="flex flex-col items-start gap-2 mb-5">
+                {featuredHonour && (
+                  <Link
+                    href={`/news/${featuredHonour.slug}`}
+                    className="group inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-sm bg-[#0f172a] hover:bg-[#1e293b] text-white transition-all shadow-sm border border-amber-400/50"
+                  >
+                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                    <span className="font-heading text-[10px] font-bold uppercase tracking-[0.18em] text-amber-300">
+                      New Honour
+                    </span>
+                    <span className="hidden sm:inline text-white/30">|</span>
+                    <span className="font-heading text-[11px] font-semibold text-white/95">
+                      DUET Distinguished Alumni Academician Excellence Award
+                    </span>
+                    <span className="text-amber-300 text-xs transition-transform duration-300 group-hover:translate-x-0.5">
+                      &rarr;
+                    </span>
+                  </Link>
+                )}
+                {featuredMilestone && (
+                  <Link
+                    href={`/news/${featuredMilestone.slug}`}
+                    className="group inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-sm bg-[#072644] hover:bg-[#0a3a66] text-white transition-all shadow-sm border border-sky-400/30"
+                  >
+                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" />
+                    <span className="font-heading text-[10px] font-bold uppercase tracking-[0.18em] text-sky-300">
+                      Landmark Milestone
+                    </span>
+                    <span className="hidden sm:inline text-white/30">|</span>
+                    <span className="font-heading text-[11px] font-semibold text-white/95">
+                      2026 TÜBİTAK–NRF 2523 Awardee &middot; 1 of 7 Selected
+                    </span>
+                    <span className="text-sky-300 text-xs transition-transform duration-300 group-hover:translate-x-0.5">
+                      &rarr;
+                    </span>
+                  </Link>
+                )}
+              </div>
             )}
 
             {/* Full Laboratory Name (Without Abbreviations) */}
@@ -210,13 +240,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── B. Flagship Milestone & Latest Lab Updates ────────────── */}
+      {/* ── B. Featured Honours, Flagship Milestones & Updates ────── */}
       <section className="py-20 bg-white border-b border-slate-200">
         <div className="container-custom">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
               <p className="font-heading text-[10px] md:text-[11px] font-bold uppercase tracking-[0.4em] text-emerald-700 mb-3">
-                Flagship Milestone &amp; News
+                Honours, Milestones &amp; News
               </p>
               <h2 className="font-heading font-extralight text-slate-900 text-3xl md:text-4xl tracking-tight">
                 Landmark <span className="font-bold text-emerald-700">Achievements</span> &amp; Updates.
@@ -231,7 +261,109 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* ── Executive Flagship Milestone Spotlight Card ── */}
+          {/* ── Featured Leadership Honour Card (DUET Distinguished Alumni Award) ── */}
+          {featuredHonour && (
+            <article className="mb-8 rounded-sm overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#132238] to-[#0a3a66] border border-amber-400/45 shadow-xl shadow-slate-900/15 grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-5 bg-[#0f172a] flex items-center justify-center p-4 sm:p-6 lg:border-r lg:border-white/10">
+                <Link
+                  href={`/news/${featuredHonour.slug}`}
+                  className="block w-full overflow-hidden rounded-sm shadow-xl shadow-black/40 border border-amber-400/30"
+                >
+                  <Image
+                    src={`/news/img/${featuredHonour.img_file_name}`}
+                    alt={featuredHonour.title}
+                    width={800}
+                    height={449}
+                    priority
+                    className="w-full h-auto block transition-transform duration-500 hover:scale-[1.02]"
+                    sizes="(max-width: 1024px) 92vw, 40vw"
+                  />
+                </Link>
+              </div>
+
+              <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+                <div>
+                  <div className="flex flex-wrap items-center gap-3 mb-4">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-amber-400/15 border border-amber-300/45 font-heading text-[10px] font-bold uppercase tracking-[0.2em] text-amber-200">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-300" />
+                      {featuredHonour.category}
+                    </span>
+                    <time
+                      dateTime={featuredHonour.date}
+                      className="font-heading text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-300"
+                    >
+                      {new Date(featuredHonour.date).toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })}
+                    </time>
+                  </div>
+
+                  <h3 className="font-heading font-extrabold text-white text-2xl sm:text-3xl lg:text-[1.8rem] leading-[1.18] tracking-tight mb-4">
+                    <Link
+                      href={`/news/${featuredHonour.slug}`}
+                      className="hover:text-amber-200 transition-colors"
+                    >
+                      {featuredHonour.title}
+                    </Link>
+                  </h3>
+
+                  <p className="text-sm sm:text-base text-slate-200/90 font-body leading-relaxed mb-6">
+                    {featuredHonour.excerpt}
+                  </p>
+
+                  <div className="grid grid-cols-3 gap-3 sm:gap-4 py-4 border-y border-white/15">
+                    <div>
+                      <p className="font-heading font-extrabold text-lg sm:text-2xl text-amber-200 leading-none">
+                        1962
+                      </p>
+                      <p className="font-heading text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-300 mt-1.5">
+                        Alumni Generations
+                      </p>
+                    </div>
+                    <div>
+                      <p className="font-heading font-extrabold text-lg sm:text-2xl text-white leading-none">
+                        DUET
+                      </p>
+                      <p className="font-heading text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-300 mt-1.5">
+                        Karachi &middot; Alma Mater
+                      </p>
+                    </div>
+                    <div>
+                      <p className="font-heading font-extrabold text-sm sm:text-lg text-white leading-tight">
+                        Peer-Nominated
+                      </p>
+                      <p className="font-heading text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-300 mt-1.5">
+                        Youngest Cohort
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <Link
+                    href={`/news/${featuredHonour.slug}`}
+                    className="inline-flex items-center gap-2 bg-amber-300 text-[#0f172a] hover:bg-amber-200 px-5 py-2.5 rounded-sm font-heading font-bold uppercase tracking-wider text-xs transition-colors shadow-sm"
+                  >
+                    <span>Read Honour Story</span>
+                    <span>&rarr;</span>
+                  </Link>
+                  <a
+                    href={DUET_LINKEDIN_POST_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 border border-white/30 hover:border-amber-300 text-white/95 hover:text-amber-200 px-4 py-2.5 rounded-sm font-heading font-semibold uppercase tracking-wider text-xs transition-colors"
+                  >
+                    <span>LinkedIn Announcement</span>
+                    <span>&nearr;</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          )}
+
+          {/* ── Executive Flagship Milestone Spotlight Card (TÜBİTAK–NRF 2523) ── */}
           {featuredMilestone && (
             <article className="mb-10 rounded-sm overflow-hidden bg-gradient-to-br from-[#051c33] via-[#072644] to-[#0a3a66] border border-[#0284c7]/35 shadow-xl shadow-slate-900/15 grid grid-cols-1 lg:grid-cols-12">
               {/* Official Poster Column (Full uncropped 4:5 portrait) */}
@@ -245,7 +377,6 @@ export default function Home() {
                     alt={featuredMilestone.title}
                     width={800}
                     height={1001}
-                    priority
                     className="w-full h-auto block transition-transform duration-500 hover:scale-[1.02]"
                     sizes="(max-width: 1024px) 90vw, 38vw"
                   />

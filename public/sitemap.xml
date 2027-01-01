@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-<url><loc>https://sre2lab.org.tr</loc><lastmod>2026-10-07T09:38:04.000Z</lastmod><changefreq>weekly</changefreq><priority>1</priority></url>
+<url><loc>https://sre2lab.org.tr</loc><lastmod>2026-12-26T09:34:10.000Z</lastmod><changefreq>weekly</changefreq><priority>1</priority></url>
 <url><loc>https://sre2lab.org.tr/blog</loc><lastmod>2026-10-07T11:25:54.000Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 <url><loc>https://sre2lab.org.tr/collaborators</loc><lastmod>2026-10-07T11:25:54.000Z</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://sre2lab.org.tr/facilities</loc><lastmod>2026-10-07T11:25:54.000Z</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://sre2lab.org.tr/gallery</loc><lastmod>2026-10-07T11:25:54.000Z</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://sre2lab.org.tr/join</loc><lastmod>2026-10-07T11:25:54.000Z</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://sre2lab.org.tr/news</loc><lastmod>2026-11-03T23:28:49.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://sre2lab.org.tr/news</loc><lastmod>2026-12-26T09:34:10.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://sre2lab.org.tr/news/duet-distinguished-alumni-academician-excellence-award</loc><lastmod>2026-12-31T00:00:00.000Z</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://sre2lab.org.tr/news/korea-turkiye-research-hydrogen-sensing</loc><lastmod>2026-11-03T00:00:00.000Z</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://sre2lab.org.tr/news/korean-delegation-visit</loc><lastmod>2026-09-03T00:00:00.000Z</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://sre2lab.org.tr/news/korean-media-advanced-materials-3d-fal</loc><lastmod>2024-03-26T00:00:00.000Z</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

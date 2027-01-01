@@ -6,7 +6,11 @@ import { notFound, redirect } from "next/navigation";
 import { newsData } from "@/lib/info_helper.server";
 import { MarkdownContent } from "@/app/components/MarkdownContent";
 
+const HONOUR_SLUG = "duet-distinguished-alumni-academician-excellence-award";
 const MILESTONE_SLUG = "tubitak-nrf-2523-tribotronic-memory-award";
+
+const DUET_LINKEDIN_POST_URL =
+  "https://www.linkedin.com/posts/dr-qazi-muhammad-saqib-ph-d-b7202411b_honoured-to-receive-the-distinguished-alumni-activity-7544287220573212672-rVkz";
 const SBTU_LINKEDIN_POST_URL =
   "https://www.linkedin.com/posts/sbt%C3%BCn%C3%BCn-t%C3%BCrkiye-g%C3%BCney-kore-ortak-ara%C5%9Ft%C4%B1rma-share-7541825891874549760-uvov";
 
@@ -92,6 +96,9 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
     notFound();
   }
 
+  const isHonour =
+    post.slug === HONOUR_SLUG ||
+    (post.category ?? "").toLowerCase().includes("honour");
   const isMilestone =
     post.slug === MILESTONE_SLUG ||
     (post.category ?? "").toLowerCase().includes("landmark");
@@ -147,7 +154,79 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
       />
 
       {/* ── Article Header ─────────────────────────────────────── */}
-      {isMilestone ? (
+      {isHonour ? (
+        <section className="relative pt-32 pb-16 md:pt-40 md:pb-20 bg-gradient-to-br from-[#0f172a] via-[#132238] to-[#0a3a66] text-white border-b border-amber-400/40 overflow-hidden">
+          <div className="container-custom max-w-4xl fade-up relative z-10">
+            <Link
+              href="/news"
+              className="inline-flex items-center gap-3 text-xs font-heading tracking-[0.24em] uppercase text-slate-300 hover:text-amber-200 transition-colors mb-10 group"
+            >
+              <span className="h-px w-8 bg-white/30 group-hover:w-12 group-hover:bg-amber-300 transition-all duration-500" />
+              Back to News
+            </Link>
+
+            <div className="flex flex-wrap items-center gap-4 mb-6">
+              <span className="inline-flex items-center gap-1.5 bg-amber-400/15 border border-amber-300/45 px-3 py-1 text-[10px] font-heading font-bold uppercase tracking-[0.2em] text-amber-200 rounded-sm">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-300" />
+                {post.category}
+              </span>
+              <span className="h-px w-8 bg-white/25" />
+              <span className="font-heading text-[11px] font-medium tracking-[0.24em] uppercase text-slate-300">
+                {new Date(post.date).toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </span>
+            </div>
+
+            <h1 className="font-heading font-extrabold text-white text-3xl sm:text-4xl md:text-5xl tracking-[-0.02em] leading-[1.12]">
+              {post.title}
+            </h1>
+
+            {post.excerpt && (
+              <p className="mt-7 text-base md:text-lg text-slate-200 font-body leading-relaxed max-w-3xl">
+                {post.excerpt}
+              </p>
+            )}
+
+            <div className="mt-10 pt-8 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div>
+                <p className="font-heading font-extrabold text-xl sm:text-2xl text-amber-200 leading-none">
+                  1962
+                </p>
+                <p className="font-heading text-[10px] font-semibold uppercase tracking-wider text-slate-300 mt-1.5">
+                  Alumni Generations
+                </p>
+              </div>
+              <div>
+                <p className="font-heading font-extrabold text-xl sm:text-2xl text-white leading-none">
+                  DUET
+                </p>
+                <p className="font-heading text-[10px] font-semibold uppercase tracking-wider text-slate-300 mt-1.5">
+                  Karachi &middot; Alma Mater
+                </p>
+              </div>
+              <div>
+                <p className="font-heading font-extrabold text-lg sm:text-xl text-white leading-tight">
+                  Peer-Nominated
+                </p>
+                <p className="font-heading text-[10px] font-semibold uppercase tracking-wider text-slate-300 mt-1.5">
+                  Youngest Cohort
+                </p>
+              </div>
+              <div>
+                <p className="font-heading font-extrabold text-lg sm:text-xl text-white leading-none">
+                  Dec 31, 2026
+                </p>
+                <p className="font-heading text-[10px] font-semibold uppercase tracking-wider text-slate-300 mt-1.5">
+                  Announcement Date
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : isMilestone ? (
         <section className="relative pt-32 pb-16 md:pt-40 md:pb-20 bg-gradient-to-br from-[#051c33] via-[#072644] to-[#0a3a66] text-white border-b border-[#0284c7]/40 overflow-hidden">
           <div className="container-custom max-w-4xl fade-up relative z-10">
             <Link
@@ -257,7 +336,7 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
       {/* ── Article Body ───────────────────────────────────────── */}
       <article className="py-16 md:py-24 bg-white">
         <div className="container-custom max-w-3xl">
-          {post.img_file_name && (
+          {post.img_file_name && !isHonour && (
             isMilestone ? (
               <div className="max-w-lg mx-auto mb-12 md:mb-16 overflow-hidden rounded-md bg-[#051c33] shadow-2xl shadow-slate-900/20 border border-slate-200/80">
                 <Image
@@ -296,6 +375,27 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
               <span className="h-px w-8 bg-slate-300 group-hover:w-12 group-hover:bg-emerald-600 transition-all duration-500" />
               All News
             </Link>
+
+            {post.slug === HONOUR_SLUG && (
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href="/pi"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-slate-200 hover:border-[#00549d] text-slate-700 hover:text-[#00549d] font-heading font-semibold text-xs uppercase tracking-wider transition-colors"
+                >
+                  <span>PI Profile</span>
+                  <span>&rarr;</span>
+                </Link>
+                <a
+                  href={DUET_LINKEDIN_POST_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-[#0f172a] hover:bg-[#1e293b] text-amber-200 font-heading font-semibold text-xs uppercase tracking-wider transition-colors shadow-sm border border-amber-400/30"
+                >
+                  <span>Official LinkedIn Post</span>
+                  <span>&nearr;</span>
+                </a>
+              </div>
+            )}
 
             {post.slug === MILESTONE_SLUG && (
               <a
